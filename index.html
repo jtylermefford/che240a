@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>ChE 240A: Chemical Kinetics and Reaction Engineering</title>
+<meta name="description" content="Interactive lecture notes for ChE 240A, Chemical Kinetics and Reaction Engineering, prepared by J. Tyler Mefford: every lecture as an interactive page, a full PDF and a summary sheet, with a search across all of them.">
+<meta name="author" content="J. Tyler Mefford">
+<script>
+  // the theme the lecture pages use, chosen before anything is drawn
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('che240a-theme'); } catch (e) {}
+    if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+    document.documentElement.setAttribute('data-theme', t || 'light');
+  })();
+</script>
+<style>
+:root{
+  --navy:#003660;--gold:#FEBC11;
+  --bg:#FBFAF7;--bg-sunk:#F3F1EC;--surface:#FFFFFF;--surface-2:#F7F5F0;
+  --ink:#16181C;--ink-2:#434A54;--ink-3:#5F6673;--rule:#E0DCD3;--rule-strong:#C9C3B6;
+  --accent:#0B4F7A;--accent-soft:#E6F0F6;--accent-ink:#083A59;--mark:#FDE7A6;
+  --shadow-sm:0 1px 2px rgba(20,22,26,.06),0 1px 3px rgba(20,22,26,.05);
+  --shadow-md:0 2px 4px rgba(20,22,26,.05),0 8px 24px rgba(20,22,26,.07);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  --maxw:56rem;--radius:10px;
+}
+:root[data-theme="dark"]{
+  --bg:#12151A;--bg-sunk:#0D1014;--surface:#1A1F26;--surface-2:#222932;
+  --ink:#E8EAED;--ink-2:#B6BCC6;--ink-3:#9AA2AE;--rule:#2B323C;--rule-strong:#3C4552;
+  --accent:#6FB4E0;--accent-soft:#16303F;--accent-ink:#A9D4EE;--mark:#5A4A12;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 2px 4px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:.5rem 1rem;z-index:99}
+.skip:focus{left:1rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.topbar-inner{max-width:var(--maxw);margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;gap:.75rem;font-family:var(--sans);font-size:.85rem;color:var(--ink-2)}
+.topbar b{color:var(--ink)}
+.spacer{flex:1}
+.iconbtn{font:inherit;font-weight:600;font-size:.8rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:.35rem .8rem;cursor:pointer}
+.iconbtn:hover{border-color:var(--accent)}
+
+main{max-width:var(--maxw);margin:0 auto;padding:0 1rem 3rem}
+.hero{padding:3rem 0 1.2rem}
+.eyebrow{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .6rem}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5vw,2.9rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 .6rem}
+.byline{font-family:var(--sans);font-size:.9rem;font-weight:600;color:var(--ink-2);margin:0}
+h2{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:2.6rem 0 .9rem}
+
+/* search */
+.search{position:relative;margin-top:1.6rem}
+.search-box{display:flex;align-items:center;gap:.6rem;background:var(--surface);border:1.5px solid var(--rule-strong);border-radius:14px;padding:.25rem .5rem .25rem .9rem;box-shadow:var(--shadow-md)}
+.search-box:focus-within{border-color:var(--accent)}
+.search-box svg{width:20px;height:20px;flex:none;stroke:var(--ink-3);fill:none;stroke-width:2}
+#q{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 1.08rem/1.4 var(--sans);padding:.7rem 0}
+#q::placeholder{color:var(--ink-3)}
+#clear{font:600 .78rem var(--sans);color:var(--ink-2);background:transparent;border:0;cursor:pointer;padding:.4rem .6rem;visibility:hidden}
+#clear.on{visibility:visible}
+.kbd{font:600 .72rem var(--mono);color:var(--ink-3);border:1px solid var(--rule);border-radius:5px;padding:.05rem .35rem}
+.search-hint{font-family:var(--sans);font-size:.82rem;color:var(--ink-2);margin:.6rem .2rem 0}
+.search-hint button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.9rem 0 .2rem}
+.chip{font:600 .75rem var(--sans);color:var(--ink-2);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:.25rem .7rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0D1014}
+.chip .c{font-weight:500;opacity:.8;margin-left:.3rem}
+#status{font-family:var(--sans);font-size:.82rem;color:var(--ink-2);margin:.6rem .2rem}
+#results{list-style:none;margin:0;padding:0}
+.res{margin:0 0 .5rem}
+.res a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:.7rem .95rem;box-shadow:var(--shadow-sm)}
+.res a:hover,.res a:focus-visible,.res a.sel{border-color:var(--accent);outline:none;background:var(--accent-soft)}
+.res-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .55rem;font-family:var(--sans);font-size:.74rem;color:var(--ink-2)}
+.kind{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.66rem;color:var(--accent-ink);background:var(--accent-soft);border-radius:4px;padding:.05rem .4rem}
+:root[data-theme="dark"] .kind{color:var(--accent-ink)}
+.res-lec{font-weight:700;color:var(--ink)}
+.res-title{display:block;font-family:var(--sans);font-weight:650;font-size:.98rem;line-height:1.35;margin:.25rem 0 .15rem}
+.res a{overflow-wrap:anywhere}
+.res-snip{display:block;font-size:.93rem;line-height:1.55;color:var(--ink-2)}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 .05em}
+#more{display:none;font:600 .85rem var(--sans);margin:.6rem 0 0;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+#more.on{display:inline-block}
+
+/* synopsis and quotation */
+.synopsis p{margin:0 0 1rem}
+.quote{margin:2rem 0 0;padding:1.6rem 1.8rem 1.4rem;background:var(--surface-2);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+:root:not([data-theme="dark"]) .quote,:root:not([data-theme="dark"]) .quote *{color:#000}
+.quote blockquote{margin:0;font-size:1.16rem;line-height:1.62;font-style:italic}
+.quote blockquote p{margin:0}
+.quote figcaption{margin-top:1rem;font-family:var(--sans);font-size:.86rem;line-height:1.5}
+.quote figcaption b{font-weight:700}
+
+/* lectures: one full-width button per row */
+.lectures{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.lec-row{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:.95rem 1.1rem;box-shadow:var(--shadow-sm);transition:border-color .15s,background .15s,transform .15s}
+.lec-row:hover,.lec-row:focus-within{border-color:var(--accent);background:var(--accent-soft)}
+.lec-main{flex:1 1 26rem;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.lec-main::after{content:"";position:absolute;inset:0;border-radius:12px}
+.lec-main:focus-visible{outline:none}
+.lec-row:has(.lec-main:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.lec-num{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lec-title{font-family:var(--serif);font-size:1.22rem;font-weight:600;line-height:1.3;margin:.1rem 0 .25rem}
+.lec-blurb{font-size:.93rem;line-height:1.5;color:var(--ink-2)}
+.lec-files{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:.35rem;font-family:var(--sans)}
+.lec-files a{font-size:.75rem;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--rule-strong);background:var(--surface);border-radius:999px;padding:.25rem .7rem;white-space:nowrap}
+.lec-files a:hover,.lec-files a:focus-visible{border-color:var(--accent);color:var(--accent)}
+
+footer{max-width:var(--maxw);margin:0 auto;padding:1.6rem 1rem 3rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.84rem;color:var(--ink-2)}
+footer .credit{font-weight:650;color:var(--ink);margin:0 0 .4rem}
+footer p{margin:.2rem 0}
+@media (max-width:640px){
+  body{font-size:1rem}
+  .hero{padding-top:2rem}
+  .topbar .course{display:none}
+  .quote{padding:1.2rem 1.1rem}
+  .quote blockquote{font-size:1.05rem}
+  .lec-row{padding:.85rem .9rem}
+  .kbd{display:none}
+}
+@media print{.topbar,.search,#searchSec{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lectures">Skip to the lectures</a>
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><b>ChE 240A</b><span class="course"> &nbsp;·&nbsp; Chemical Kinetics &amp; Reaction Engineering</span></span>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle color theme"><span id="themeTxt">Dark</span></button>
+  </div>
+</div>
+
+<main id="top">
+  <header class="hero">
+    <p class="eyebrow">ChE 240A · Course notes</p>
+    <h1>Chemical Kinetics and Reaction Engineering</h1>
+    <p class="byline">Prepared by J. Tyler Mefford</p>
+
+    <section class="search" id="searchSec" aria-label="Search the lecture notes">
+      <form class="search-box" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="vh" for="q">Search all lecture notes</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+          placeholder="Search all lectures"
+          aria-describedby="hint" aria-controls="results">
+        <button id="clear" type="button" aria-label="Clear the search">Clear</button>
+        <span class="kbd" aria-hidden="true">/</span>
+      </form>
+      <p class="search-hint" id="hint">
+        3,231 entries across 18 lectures: sections, paragraphs, interactive
+        panels, figures, worked examples, equations, tables, self-checks, code listings and
+        references. Try <button type="button" data-try="Tafel slope">Tafel slope</button>,
+        <button type="button" data-try="isosbestic">isosbestic</button>,
+        <button type="button" data-try="Gillespie">Gillespie</button>,
+        <button type="button" data-try="lambda inverted region">λ inverted region</button>
+        or <button type="button" data-try="Michaelis 1913">Michaelis 1913</button>.
+      </p>
+      <div id="searchOut" hidden>
+        <div class="chips" id="chips" role="group" aria-label="Show only"></div>
+        <p id="status" role="status" aria-live="polite"></p>
+        <ol id="results"></ol>
+        <button id="more" type="button">Show more results</button>
+      </div>
+    </section>
+  </header>
+
+  <section class="synopsis" aria-labelledby="aboutH">
+    <h2 id="aboutH">About the course</h2>
+    <p>
+      Chemical kinetics asks how fast a reaction goes and why, and reaction engineering turns
+      the answer into a reactor. The course begins with rate laws, their integrated forms and
+      the experiments that measure them, from stopped-flow mixing to flash photolysis, and with
+      the approximations that make mechanisms tractable: the steady state, pre-equilibrium and
+      the rate-determining step. It then asks where rate constants come from, through
+      transition state theory and its thermodynamic form, and through Marcus theory of electron
+      transfer, from the inverted region to electron transfer in the respiratory chain.
+    </p>
+    <p>
+      A block on data follows: stochastic simulation with the Gillespie algorithm, maximum
+      likelihood estimates, confidence intervals and the bootstrap. The second half moves to
+      catalysis: adsorption isotherms, Langmuir–Hinshelwood and Eley–Rideal mechanisms,
+      microkinetic models, the Sabatier principle, Brønsted–Evans–Polanyi and scaling
+      relations, and selectivity. It ends with electrode kinetics, enzymes, metabolism and flux
+      balance analysis, pre-steady-state kinetics, and convolution and residence-time
+      distributions.
+    </p>
+    <p>
+      Every lecture is an interactive page that runs offline in a browser, with panels to
+      explore, worked examples and code in MATLAB and Python. Each also comes as a full PDF laid
+      out like a textbook chapter and as a two-page summary sheet.
+    </p>
+
+    <figure class="quote">
+      <blockquote>
+        <p>“To understand activity at a molecular level or to build a catalytic reactor on an
+        industrial scale, the first necessary information is the turnover frequency and its
+        variation with process variables, temperature, total pressure, and composition. This
+        variation is described by a rate equation. To obtain the latter is an art based on the
+        principle of chemical kinetics.”</p>
+      </blockquote>
+      <figcaption>
+        <b>Michel Boudart</b><br>
+        M. Boudart and G. Djéga-Mariadassou, <i>Kinetics of Heterogeneous Catalytic
+        Reactions</i>, Princeton University Press, 1984.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="lectures" aria-labelledby="lecH">
+    <h2 id="lecH">Lectures</h2>
+    <ol class="lectures">
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%201%20-%20Introduction%20to%20Chemical%20Kinetics.html">
+          <span class="lec-num">Lecture 1</span>
+          <span class="lec-title">Introduction to Chemical Kinetics</span>
+          <span class="lec-blurb">Why a rhodium complex turns methanol into two billion dollars of acetic acid a year, why a single uranium atom will not help you graduate, and why nearly everything in this course is secretly a statement about probability.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%201%20-%20Introduction%20to%20Chemical%20Kinetics.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%201%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%202%20-%20Irreversibility%2C%20PSSA%20and%20Michaelis-Menten%20Kinetics.html">
+          <span class="lec-num">Lecture 2</span>
+          <span class="lec-title">Irreversibility, the Steady-State Approximation, and Michaelis–Menten Kinetics</span>
+          <span class="lec-blurb">Why two completely different mechanisms can produce the same curve, why the number you measure is almost never the number you wanted, and why an enzyme and a solar cell are solving the same algebra problem.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%202%20-%20Irreversibility%2C%20PSSA%20and%20Michaelis-Menten%20Kinetics.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%202%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%203%20-%20Transition%20State%20Theory.html">
+          <span class="lec-num">Lecture 3</span>
+          <span class="lec-title">Transition State Theory</span>
+          <span class="lec-blurb">Where the Arrhenius pre-exponential factor comes from, why it is very nearly the same number for every unimolecular reaction, and what the exceptions are telling you.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%203%20-%20Transition%20State%20Theory.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%203%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%204%20-%20Thermodynamics%20of%20Transition%20State%20Theory.html">
+          <span class="lec-num">Lecture 4</span>
+          <span class="lec-title">Thermodynamics of Transition State Theory</span>
+          <span class="lec-blurb">Turning partition functions into enthalpies and entropies you can look up, measure and argue about, and then using them to predict which product a reaction gives.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%204%20-%20Thermodynamics%20of%20Transition%20State%20Theory.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%204%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%205%20-%20Introduction%20to%20Marcus%20Theory.html">
+          <span class="lec-num">Lecture 5</span>
+          <span class="lec-title">Introduction to Marcus Theory</span>
+          <span class="lec-blurb">Transition state theory told you what to do with a barrier once you had one.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%205%20-%20Introduction%20to%20Marcus%20Theory.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%205%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%206%20-%20Marcus%20Theory%20Continued.html">
+          <span class="lec-num">Lecture 6</span>
+          <span class="lec-title">Marcus Theory Continued</span>
+          <span class="lec-blurb">Lecture 5 left a proportionality sign in the central result.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%206%20-%20Marcus%20Theory%20Continued.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%206%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%207%20-%20Simulations%20of%20Chemical%20Kinetics.html">
+          <span class="lec-num">Lecture 7</span>
+          <span class="lec-title">Simulations of Chemical Kinetics</span>
+          <span class="lec-blurb">Most mechanisms worth studying have no closed-form solution.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%207%20-%20Simulations%20of%20Chemical%20Kinetics.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%207%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%208%20-%20Statistical%20Methods%20and%20Maximum%20Likelihood%20Estimates.html">
+          <span class="lec-num">Lecture 8</span>
+          <span class="lec-title">Statistical Methods and Maximum Likelihood Estimates</span>
+          <span class="lec-blurb">A rate constant extracted from data is a number with an argument behind it.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%208%20-%20Statistical%20Methods%20and%20Maximum%20Likelihood%20Estimates.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%208%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%209%20-%20Confidence%20Intervals%20and%20the%20Bootstrap%20Method.html">
+          <span class="lec-num">Lecture 9</span>
+          <span class="lec-title">Confidence Intervals and the Bootstrap Method</span>
+          <span class="lec-blurb">Lecture 8 produced estimates. This one produces the interval around them, which is the part that turns a number into a claim.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%209%20-%20Confidence%20Intervals%20and%20the%20Bootstrap%20Method.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%209%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%2010%20-%20Midterm%20Review.html">
+          <span class="lec-num">Lecture 10</span>
+          <span class="lec-title">Midterm Review</span>
+          <span class="lec-blurb">The first nine lectures built chemical kinetics from three directions: as probability, with the Poisson process behind every first-order rate law; as mechanism, with a small set of canonical schemes and the approximation</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%2010%20-%20Midterm%20Review.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%2010%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%2012%20-%20Reactions%20on%20Surfaces.html">
+          <span class="lec-num">Lecture 12</span>
+          <span class="lec-title">Reactions on Surfaces</span>
+          <span class="lec-blurb">A heterogeneous reaction is a reaction between two phases, and almost every industrial chemical process is one.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%2012%20-%20Reactions%20on%20Surfaces.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%2012%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%2013%20-%20Sabatier%20Principle%20and%20BEP%20Relations.html">
+          <span class="lec-num">Lecture 13</span>
+          <span class="lec-title">Sabatier Principle and BEP Relations</span>
+          <span class="lec-blurb">Lecture 12 built a microkinetic model for one reaction on one metal.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%2013%20-%20Sabatier%20Principle%20and%20BEP%20Relations.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%2013%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%2014%20-%20Surface%20Diffusion%2C%20Scaling%20Relations%20and%20Selectivity.html">
+          <span class="lec-num">Lecture 14</span>
+          <span class="lec-title">Surface Diffusion, Scaling Relations and Selectivity</span>
+          <span class="lec-blurb">The mean-field models of the last two lectures treat the surface as a well-stirred pool of sites.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%2014%20-%20Surface%20Diffusion%2C%20Scaling%20Relations%20and%20Selectivity.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%2014%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%2015%20-%20Electrode%20Kinetics.html">
+          <span class="lec-num">Lecture 15</span>
+          <span class="lec-title">Electrode Kinetics</span>
+          <span class="lec-blurb">At an electrode the rate of reaction is a current you can read off a meter, and the driving force is a voltage you can set with a dial.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%2015%20-%20Electrode%20Kinetics.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%2015%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%2016%20-%20Enzymatic%20Catalysis.html">
+          <span class="lec-num">Lecture 16</span>
+          <span class="lec-title">Enzymatic Catalysis</span>
+          <span class="lec-blurb">Enzymes are the most effective catalysts known, and the ideas developed for metal surfaces carry over to them almost unchanged: a binding step, a rate-limiting step, saturation, and a trade-off between holding the reactant and releasing the product.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%2016%20-%20Enzymatic%20Catalysis.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%2016%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%2017%20-%20Metabolism%20and%20Flux%20Balance%20Analysis.html">
+          <span class="lec-num">Lecture 17</span>
+          <span class="lec-title">Metabolism and Flux Balance Analysis</span>
+          <span class="lec-blurb">A cell runs thousands of enzyme-catalyzed reactions at once, and for almost none of them do we know the rate constants.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%2017%20-%20Metabolism%20and%20Flux%20Balance%20Analysis.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%2017%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%2018%20-%20Pre-Steady-State%20Kinetics%20and%20Convolution%20Integrals.html">
+          <span class="lec-num">Lecture 18</span>
+          <span class="lec-title">Pre-Steady-State Kinetics and Convolution Integrals</span>
+          <span class="lec-blurb">The steady-state approximation hides the first few milliseconds of an enzymatic reaction, and those milliseconds hold the individual rate constants that Michaelis–Menten kinetics lumps together.</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%2018%20-%20Pre-Steady-State%20Kinetics%20and%20Convolution%20Integrals.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%2018%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+      <li class="lec-row">
+        <a class="lec-main" href="ChE%20240A%20-%20Lecture%2019%20-%20Final%20Exam%20Review.html">
+          <span class="lec-num">Lecture 19</span>
+          <span class="lec-title">Final Exam Review</span>
+          <span class="lec-blurb">The course has one method applied many times: reduce a complicated scheme to a few elementary steps, find the separation of timescales or the equilibrium that simplifies it, and connect the rate constants to energies thr</span>
+        </a>
+        <span class="lec-files">
+          <a href="ChE%20240A%20-%20Lecture%2019%20-%20Final%20Exam%20Review.pdf">Full lecture (PDF)</a>
+          <a href="ChE%20240A%20-%20Lecture%2019%20-%20Summary%20Sheet.pdf">Summary sheet (PDF)</a>
+        </span>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p class="credit">Prepared by J. Tyler Mefford.</p>
+  <p>ChE 240A, Chemical Kinetics and Reaction Engineering. Each lecture page works offline;
+  keep the PDFs in the same folder as the pages. Keyboard: <code>/</code> searches,
+  <code>T</code> toggles the theme.</p>
+</footer>
+
+<script src="search-index.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const root = document.documentElement;
+
+  // ---- theme, shared with the lecture pages ----------------------------------
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    $('#themeTxt').textContent = t === 'dark' ? 'Light' : 'Dark';
+    try { localStorage.setItem('che240a-theme', t); } catch (e) {}
+  }
+  setTheme(root.getAttribute('data-theme') || 'light');
+  $('#themeBtn').addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  // ---- normalization: case, accents, dashes, Greek letters by name -----------
+  const GREEK = { 'α':'alpha','β':'beta','γ':'gamma','δ':'delta','ε':'epsilon','ϵ':'epsilon','ζ':'zeta','η':'eta',
+    'θ':'theta','ϑ':'theta','ι':'iota','κ':'kappa','λ':'lambda','μ':'mu','µ':'mu','ν':'nu','ξ':'xi','π':'pi',
+    'ρ':'rho','σ':'sigma','ς':'sigma','τ':'tau','υ':'upsilon','φ':'phi','ϕ':'phi','χ':'chi','ψ':'psi','ω':'omega' };
+  const GREEK_RE = /[αβγδεϵζηθϑικλμµνξπρσςτυφϕχψω]/g;
+  function norm(s) {
+    return ' ' + String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ_^]/g, '')
+      .replace(GREEK_RE, (c) => ' ' + GREEK[c] + ' ')
+      .replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  }
+  const NAMES = Object.keys(GREEK).reduce((m, c) => { (m[GREEK[c]] = m[GREEK[c]] || []).push(c); return m; }, {});
+
+  // ---- the index ------------------------------------------------------------
+  const KIND_LABEL = { lecture: 'Lecture', section: 'Section', heading: 'Heading', panel: 'Interactive', figure: 'Figure',
+    example: 'Worked example', table: 'Table', equation: 'Equation', note: 'Note', quiz: 'Self-check', code: 'Code',
+    reference: 'Reference', text: 'Text' };
+  const KIND_BONUS = { lecture: 6, section: 5, heading: 4, panel: 4, figure: 4, example: 4, table: 3, equation: 2,
+    note: 3, quiz: 2, code: 3, reference: 3, text: 0 };
+  let IDX = null, RECS = null;
+  function ready() {
+    if (RECS) return true;
+    IDX = window.CHE240A_INDEX; if (!IDX) return false;
+    RECS = IDX.records.map((r) => ({
+      L: IDX.lectures[r[0]], kind: IDX.kinds[r[1]], title: r[2], text: r[3], anchor: r[4], frag: r[5], ctx: r[6], doi: r[7] || '',
+      nt: norm(r[2]), nx: norm(r[3] + ' ' + r[6]),
+    }));
+    return true;
+  }
+
+  // ---- search ---------------------------------------------------------------
+  function search(q) {
+    const nq = norm(q).trim();
+    if (!nq) return [];
+    const terms = [...new Set(nq.split(' '))].filter(Boolean);
+    const phrase = ' ' + nq;
+    const out = [];
+    for (const r of RECS) {
+      let s = 0, ok = true;
+      for (const t of terms) {
+        const inT = r.nt.indexOf(' ' + t), inX = r.nx.indexOf(' ' + t);
+        if (inT < 0 && inX < 0) { ok = false; break; }
+        if (inT >= 0) s += 8 + (r.nt.indexOf(' ' + t + ' ') >= 0 ? 4 : 0);
+        if (inX >= 0) {
+          s += 2 + (r.nx.indexOf(' ' + t + ' ') >= 0 ? 1 : 0);
+          let c = 0, i = inX; while (i >= 0 && c < 4) { c++; i = r.nx.indexOf(' ' + t, i + 1); }
+          s += c * 0.5;
+        }
+      }
+      if (!ok) continue;
+      if (terms.length > 1) {
+        if (r.nt.indexOf(phrase) >= 0) s += 14; else if (r.nx.indexOf(phrase) >= 0) s += 6;
+      }
+      if (r.nt === ' ' + nq + ' ') s += 10;
+      s += KIND_BONUS[r.kind] || 0;
+      s -= Math.min(3, r.text.length / 1500);
+      out.push([s, r]);
+    }
+    out.sort((a, b) => b[0] - a[0] || a[1].L.n - b[1].L.n);
+    return out.map((x) => x[1]);
+  }
+
+  // ---- display ----------------------------------------------------------------
+  const escH = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function termRegex(q) {
+    const parts = [];
+    for (const t of norm(q).trim().split(' ').filter(Boolean)) {
+      parts.push(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      if (NAMES[t]) parts.push(...NAMES[t]);
+    }
+    for (const c of q) if (GREEK[c]) parts.push(c);
+    return parts.length ? new RegExp('(' + [...new Set(parts)].sort((a, b) => b.length - a.length).join('|') + ')', 'gi') : null;
+  }
+  function snippet(text, re) {
+    if (!text) return '';
+    let i = 0;
+    if (re) { re.lastIndex = 0; const m = re.exec(text); if (m) i = m.index; }
+    let a = Math.max(0, i - 70), b = Math.min(text.length, a + 240);
+    if (a > 0) { const sp = text.indexOf(' ', a); a = sp > 0 && sp < i ? sp + 1 : a; }
+    if (b < text.length) { const sp = text.lastIndexOf(' ', b); b = sp > i ? sp : b; }
+    let s = escH(text.slice(a, b));
+    if (re) s = s.replace(re, '<mark>$1</mark>');
+    return (a > 0 ? '… ' : '') + s + (b < text.length ? ' …' : '');
+  }
+  const fragEnc = (s) => encodeURIComponent(s).replace(/-/g, '%2D').replace(/,/g, '%2C').replace(/&/g, '%26');
+  function link(r) {
+    if (r.kind === 'lecture') return r.L.html;
+    let h = r.L.html + (r.anchor ? '#' + encodeURIComponent(r.anchor) : '');
+    if (r.frag) h += (r.anchor ? '' : '#') + ':~:text=' + fragEnc(r.frag);
+    return h;
+  }
+
+  let hits = [], shown = 0, kindFilter = 'all', lastQ = '';
+  const PAGE = 40;
+  function render(reset) {
+    const list = kindFilter === 'all' ? hits : hits.filter((r) => r.kind === kindFilter);
+    const re = termRegex(lastQ);
+    const ol = $('#results');
+    if (reset) { ol.innerHTML = ''; shown = 0; }
+    const frag = document.createDocumentFragment();
+    for (const r of list.slice(shown, shown + PAGE)) {
+      const li = document.createElement('li'); li.className = 'res';
+      let title = r.kind === 'text' ? (r.ctx || r.L.title) : r.title;
+      if (title.length > 170) title = title.slice(0, title.lastIndexOf(' ', 165)) + ' …';
+      const body = r.kind === 'text' ? r.text : (r.kind === 'heading' || r.kind === 'section' ? (r.ctx || '') : r.text);
+      li.innerHTML = `<a href="${link(r)}"><span class="res-top"><span class="kind">${KIND_LABEL[r.kind]}</span>`
+        + `<span class="res-lec">Lecture ${r.L.n}</span><span>${escH(r.kind === 'lecture' ? '' : (r.kind === 'text' ? r.L.title : (r.ctx || r.L.title)))}</span></span>`
+        + `<span class="res-title">${re ? escH(title).replace(re, '<mark>$1</mark>') : escH(title)}</span>`
+        + (body ? `<span class="res-snip">${snippet(body, re)}</span>` : '') + '</a>';
+      frag.appendChild(li);
+    }
+    ol.appendChild(frag);
+    shown = Math.min(list.length, shown + PAGE);
+    $('#more').classList.toggle('on', shown < list.length);
+    const lecs = new Set(list.map((r) => r.L.n)).size;
+    $('#status').textContent = list.length
+      ? `${list.length.toLocaleString('en-US')} result${list.length === 1 ? '' : 's'} in ${lecs} lecture${lecs === 1 ? '' : 's'}${shown < list.length ? `, showing the first ${shown}` : ''}.`
+      : 'Nothing found. Try fewer words, or the start of a word.';
+  }
+  function chips() {
+    const n = {}; hits.forEach((r) => { n[r.kind] = (n[r.kind] || 0) + 1; });
+    const order = ['all'].concat(IDX.kinds.filter((k) => n[k]));
+    if (kindFilter !== 'all' && !n[kindFilter]) kindFilter = 'all';
+    $('#chips').innerHTML = order.map((k) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === kindFilter}">`
+      + `${k === 'all' ? 'All' : KIND_LABEL[k]}<span class="c">${k === 'all' ? hits.length : n[k]}</span></button>`).join('');
+  }
+  function run(q, push) {
+    lastQ = q;
+    $('#clear').classList.toggle('on', !!q);
+    const out = $('#searchOut');
+    if (!q.trim()) { out.hidden = true; hits = []; if (push) history.replaceState(null, '', location.pathname); return; }
+    if (!ready()) { out.hidden = false; $('#status').textContent = 'Loading the index…'; setTimeout(() => run(q), 200); return; }
+    hits = search(q);
+    out.hidden = false;
+    chips(); render(true);
+    if (push) history.replaceState(null, '', location.pathname + '?q=' + encodeURIComponent(q));
+  }
+
+  const input = $('#q');
+  let timer = 0;
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => run(input.value, true), 120); });
+  $('#clear').addEventListener('click', () => { input.value = ''; run('', true); input.focus(); });
+  $('#more').addEventListener('click', () => render(false));
+  $('#chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    kindFilter = b.dataset.k; chips(); render(true);
+  });
+  document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => {
+    input.value = b.dataset.try; run(input.value, true); input.focus();
+  }));
+  // keyboard: / to search, arrows through the results, Esc to clear
+  document.addEventListener('keydown', (e) => {
+    const typing = /input|textarea|select/i.test(e.target.tagName);
+    if (e.key === '/' && !typing) { e.preventDefault(); input.focus(); input.select(); return; }
+    if (!typing && e.key.toLowerCase() === 't' && !e.metaKey && !e.ctrlKey) {
+      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); return;
+    }
+    const links = [...document.querySelectorAll('#results a')];
+    if (!links.length) return;
+    const k = links.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' && (e.target === input || k >= 0)) { e.preventDefault(); links[Math.min(links.length - 1, k + 1)].focus(); }
+    else if (e.key === 'ArrowUp' && k >= 0) { e.preventDefault(); (k === 0 ? input : links[k - 1]).focus(); }
+    else if (e.key === 'Escape' && (e.target === input || k >= 0)) { input.value = ''; run('', true); input.focus(); }
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { const a = $('#results a'); if (a) a.focus(); }
+  });
+  // a search passed in the address, index.html?q=...
+  const q0 = new URLSearchParams(location.search).get('q');
+  if (q0) { input.value = q0; run(q0, false); }
+})();
+</script>
+</body>
+</html>
